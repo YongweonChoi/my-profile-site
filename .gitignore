@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# build output and caches
+dist/
+.vite/
+*.tsbuildinfo
+
+# logs
+*.log
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# local editor, tool and OS files
+.idea/
+.vscode/
+.claude/settings.local.json
+.DS_Store
+Thumbs.db

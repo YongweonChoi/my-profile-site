@@ -1,0 +1,143 @@
+@import 'tailwindcss';
+
+/* class 기반 다크 모드 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg: #f1f5f6;
+  --surface: #ffffff;
+  --ink: #13262e;
+  --muted: #4a626c;
+  --line: #d3dfe2;
+  --accent: #0b6b66;
+  --on-accent: #ffffff;
+  --credit: #8a5a0b;
+  --danger: #b3261e;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0f1d24;
+  --surface: #172a33;
+  --ink: #e5eef0;
+  --muted: #9db4bc;
+  --line: #2b434d;
+  --accent: #52c4b6;
+  --on-accent: #07201d;
+  --credit: #e6b25c;
+  --danger: #ff9a91;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-credit: var(--credit);
+  --color-danger: var(--danger);
+  --font-sans: 'IBM Plex Sans KR', 'Malgun Gothic', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-color: var(--line) var(--bg);
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  section[id] {
+    scroll-margin-top: 4rem;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: progress;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--line);
+    border-radius: 5px;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+
+  .section-title {
+    @apply text-2xl font-semibold leading-snug tracking-tight sm:text-3xl;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-accent px-5 py-2.5 font-medium text-on-accent transition-opacity hover:opacity-90 disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-line bg-surface px-5 py-2.5 font-medium text-ink transition-colors hover:border-accent;
+  }
+
+  .field {
+    @apply mt-1 w-full rounded-md border border-line bg-bg px-3 py-2 text-ink aria-[invalid=true]:border-danger;
+  }
+
+  .tag {
+    @apply rounded border border-line px-2 py-0.5 text-sm text-muted;
+  }
+}
+
+/* 처리 경로를 위에서 아래로 한 번만 보여주는 page-load sequence */
+@keyframes post-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.post-in {
+  animation: post-in 0.4s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .post-in {
+    animation: none;
+  }
+}

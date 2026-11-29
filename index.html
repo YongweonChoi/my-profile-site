@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="18년 차 시니어 풀스택 엔지니어 · 엔터프라이즈 아키텍트 포트폴리오" />
+    <title>Enterprise Full-Stack Engineer &amp; Architect</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap"
+    />
+    <script>
+      // 첫 paint 전에 테마를 적용해 깜빡임을 막는다. key는 PortfolioStore와 동일해야 한다.
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('portfolio.theme');
+        } catch (e) {
+          /* storage 접근이 차단된 경우 OS 설정을 따른다 */
+        }
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
