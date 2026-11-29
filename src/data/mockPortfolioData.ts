@@ -33,8 +33,8 @@ export const profile: Profile = {
   },
   careerStartYear: CAREER_START_YEAR,
   yearsOfExperience: YEARS_OF_EXPERIENCE,
-  email: 'your.email@example.com',
-  githubUrl: 'https://github.com/your-github-id',
+  email: 'gildong.hong@example.com',
+  githubUrl: 'https://github.com',
 };
 
 export const postingTrace: PostingTrace = {
